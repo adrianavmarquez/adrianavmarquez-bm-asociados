@@ -21,7 +21,19 @@ a{color:inherit}a:hover{color:inherit}
 .ej-row:hover{padding-left:16px}
 .ej-cta{transition:transform .25s}
 .ej-cta:hover{transform:translateY(-2px)}
-@media (max-width:820px){.ej-nav{display:none!important}.ej-pad{padding-left:20px!important;padding-right:20px!important}.ej-row{grid-template-columns:40px 1fr!important}.ej-row>:last-child{grid-column:2}.ej-card{margin-top:24px!important}}
+
+.bm-menu{display:none;position:relative}
+.bm-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:530;user-select:none}
+.bm-menu summary::-webkit-details-marker{display:none}
+.bm-menu[open] summary{opacity:.7}
+.bm-menu .bm-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;z-index:50;display:flex;flex-direction:column;padding:8px;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,.25)}
+.bm-menu .bm-panel a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:530;min-height:44px;box-sizing:border-box}
+.bm-menu .bm-panel a:hover{background:rgba(127,127,127,.15)}
+header nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
+footer-link,.bm-foot a{display:inline-block;padding:12px 0}
+@media (max-width:1100px){header nav{display:none!important}.bm-menu{display:block}}
+@media (max-width:820px){.ej-pad{padding-left:20px!important;padding-right:20px!important}.ej-row{grid-template-columns:40px 1fr!important}.ej-row>:last-child{grid-column:2}.ej-card{margin-top:24px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
@@ -29,14 +41,14 @@ a{color:inherit}a:hover{color:inherit}
 
   <!-- PORTADA -->
   <section style="background: #152C40; color: #E4DFCB; position: relative">
-    <header class="ej-pad" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 64px">
+    <header class="ej-pad" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px">
       <a href="Sitio.dc.html" aria-label="BM & Asociados, página principal" style="display: block; line-height: 0"><img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
       <nav class="ej-nav" style="display: flex; gap: 32px; font-size: 15px; font-weight: 530">
         <a href="#servicios" style="text-decoration: none; padding: 12px 0">Lo que llevamos</a>
         <a href="#charlotte" style="text-decoration: none; padding: 12px 0">Si te vas a EE. UU.</a>
         <a href="Sitio.dc.html" style="text-decoration: none; padding: 12px 0">Sede Charlotte</a>
       </nav>
-      <a class="ej-cta" href="#contacto" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap">Hablemos de lo tuyo</a>
+      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#152C40;color:#E4DFCB;border:1px solid rgba(228,223,203,.25)"><a href="#servicios">Lo que llevamos</a><a href="#charlotte">Si te vas a EE. UU.</a><a href="/">Sede Charlotte</a><a href="/tax-season/">Tax season</a><a href="#contacto">Hablemos de lo tuyo</a></div></details><a class="ej-cta" href="#contacto" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap">Hablemos de lo tuyo</a></div>
     </header>
 
     <div class="ej-pad" style="padding: 56px 64px 0">
@@ -141,7 +153,7 @@ a{color:inherit}a:hover{color:inherit}
     </div>
     <div style="margin-top: 96px; padding-top: 24px; border-top: 1px solid rgba(228,223,203,.25); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-start; font-size: 13px; line-height: 1.6">
       <img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 34px; width: auto">
-      <span>Escritorio Jurídico Contable Barrios Maza y Asociados<br>RIF J-29572077-7 · <a href="mailto:info@escritoriobm.com">info@escritoriobm.com</a></span>
+      <span class="bm-foot">Escritorio Jurídico Contable Barrios Maza y Asociados<br>RIF J-29572077-7 · <a href="mailto:info@escritoriobm.com">info@escritoriobm.com</a></span>
       <span>C.C. Coconut Center, Pisos 2 y 3, Av. Principal de Lechería<br>Lechería, Edo. Anzoátegui, Venezuela</span>
     </div>
   </section>

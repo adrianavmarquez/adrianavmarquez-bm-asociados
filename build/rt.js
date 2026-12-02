@@ -61,20 +61,5 @@
       if (typeof f === 'function') f();
     });
 
-    /* aparición al hacer scroll */
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (calm || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.setAttribute('data-in', ''); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    var secs = app.querySelectorAll('section');
-    for (var s = 1; s < secs.length; s++) {
-      var kids = secs[s].children;
-      for (var k = 0; k < kids.length; k++) {
-        if (kids[k].getBoundingClientRect().top < window.innerHeight) continue;
-        kids[k].setAttribute('data-rv', String(Math.min(k, 3)));
-        io.observe(kids[k]);
-      }
-    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

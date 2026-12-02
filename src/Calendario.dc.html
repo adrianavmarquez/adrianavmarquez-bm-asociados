@@ -22,7 +22,23 @@ a{color:inherit}a:hover{color:inherit}
 .cf-link:hover{padding-left:10px}
 .cf-cta{transition:transform .25s}
 .cf-cta:hover{transform:translateY(-2px)}
-@media (max-width:820px){.cf-led{grid-template-columns:1fr!important}.cf-led>:last-child{text-align:left!important;justify-self:start!important}.cf-ledh{display:none!important}.cf-nav{display:none!important}.cf-pad{padding-left:20px!important;padding-right:20px!important}.cf-photo{display:none!important}}
+
+.bm-menu{display:none;position:relative}
+.bm-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:530;user-select:none}
+.bm-menu summary::-webkit-details-marker{display:none}
+.bm-menu[open] summary{opacity:.7}
+.bm-menu .bm-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;z-index:50;display:flex;flex-direction:column;padding:8px;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,.25)}
+.bm-menu .bm-panel a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:530;min-height:44px;box-sizing:border-box}
+.bm-menu .bm-panel a:hover{background:rgba(127,127,127,.15)}
+header nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
+footer-link,.bm-foot a{display:inline-block;padding:12px 0}
+@media (max-width:1100px){header nav{display:none!important}.bm-menu{display:block}}
+@media (max-width:899px){.cf-months{grid-template-columns:repeat(6,minmax(0,1fr))!important}.cf-month{height:112px!important}}
+@media (max-width:479px){.cf-months{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:1023px){.cf-strip{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}}
+@media (max-width:820px){.cf-led{grid-template-columns:1fr!important}.cf-led>:last-child{text-align:left!important;justify-self:start!important}.cf-ledh{display:none!important}.cf-pad{padding-left:20px!important;padding-right:20px!important}}
+@media (max-width:1099px){.cf-photo{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
@@ -34,14 +50,14 @@ a{color:inherit}a:hover{color:inherit}
       <svg viewBox="0 0 520 290" aria-hidden="true" style="flex: none; width: 150%; height: auto; margin-left: 8%; opacity: .1"><path fill="#E4DFCB" fill-rule="evenodd" d="M0 0 H170 C230 0 270 21 270 65 C270 101 252 124 218 136 C259 147 280 170 280 211 C280 260 244 290 182 290 H0 V112 H174 C195 112 205 103 205 87 C205 70 195 60 174 60 H0 Z M62 172 V230 H177 C200 230 212 220 212 201 C212 182 200 172 177 172 Z"/><path fill="#E4DFCB" d="M280 61 L343 118 L439 0 H520 V290 H445 V100 L344 220 L254 139 C272 119 280 94 280 61 Z"/></svg>
     </div>
 
-    <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 64px">
+    <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px">
       <a href="Sitio.dc.html" aria-label="BM & Asociados, página principal" style="display: block; line-height: 0"><img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
       <nav class="cf-nav" style="display: flex; gap: 36px; font-size: 15px; font-weight: 530">
         <a href="#calendario" style="text-decoration: none; padding: 12px 0">Calendario fiscal</a>
         <a href="#firma" style="text-decoration: none; padding: 12px 0">La firma</a>
         <a href="Sitio.dc.html" style="text-decoration: none; padding: 12px 0">Sitio principal</a>
       </nav>
-      <a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap">Hablemos de lo tuyo</a>
+      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#152C40;color:#E4DFCB;border:1px solid rgba(228,223,203,.25)"><a href="#calendario">Calendario fiscal</a><a href="#firma">La firma</a><a href="/">Sitio principal</a><a href="/escritorio-juridico/">Venezuela</a><a href="https://wa.me/19805352754">Hablemos de lo tuyo</a></div></details><a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap">Hablemos de lo tuyo</a></div>
     </header>
 
     <div id="inicio" class="cf-pad" style="position: relative; padding: 72px 64px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
@@ -74,9 +90,9 @@ a{color:inherit}a:hover{color:inherit}
       </div>
     </div>
 
-    <div class="cf-pad" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px; display: flex; flex-wrap: wrap">
+    <div class="cf-pad cf-strip" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px">
       <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
-        <a class="cf-link" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="flex: 1 1 180px; box-sizing: border-box; text-decoration: none; padding: 22px 16px 22px 0; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }}</a>
+        <a class="cf-link" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }}</a>
       </sc-for>
     </div>
   </section>
@@ -88,13 +104,13 @@ a{color:inherit}a:hover{color:inherit}
       <p style="margin: 0; max-width: 340px; font-size: 16px; line-height: 1.55">Toca un mes para ver qué vence y con qué servicio te acompañamos.</p>
     </div>
 
-    <div style="margin-top: 64px; overflow-x: auto">
-      <div role="group" aria-label="Meses del año" style="min-width: 760px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px">
+    <div style="margin-top: 64px">
+      <div class="cf-months" role="group" aria-label="Meses del año" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px">
         <sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
           <button class="cf-month" type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" aria-label="{{ m.label }}" style="all: unset; box-sizing: border-box; cursor: pointer; height: 132px; padding: 14px 10px; border-radius: 12px; border: 1px solid {{ m.bd }}; background: {{ m.bg }}; color: {{ m.fg }}; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
             <span style="display: block; height: 14px; font-size: 10px; line-height: 14px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap">{{ m.tag }}</span>
             <span style="display: block">
-              <span style="display: block; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(17px, 1.9vw, 26px); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap">{{ m.ab }}</span>
+              <span style="display: block; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap">{{ m.ab }}</span>
               <span aria-hidden="true" style="display: block; margin-top: 8px; height: 10px; font-size: 9px; line-height: 10px; letter-spacing: 4px; white-space: nowrap">{{ m.dots }}</span>
             </span>
           </button>
@@ -156,8 +172,8 @@ a{color:inherit}a:hover{color:inherit}
 
     <div style="margin-top: 88px; padding-top: 24px; border-top: 1px solid rgba(21,44,64,.3); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-start; font-size: 13px; line-height: 1.6">
       <img src="/_blob/548f1615624346f01bee156efb7c7fee" alt="BM & Asociados" style="height: 34px; width: auto">
-      <span>Charlotte, North Carolina<br><a href="tel:+19805352754">980-535-2754</a> · <a href="mailto:info@escritoriobm.com">info@escritoriobm.com</a></span>
-      <span>C.C. Coconut Center, Pisos 2 y 3, Lechería, Venezuela<br><a href="tel:+584148241640">+58 (414) 824.1640</a></span>
+      <span class="bm-foot">Charlotte, North Carolina<br><a href="tel:+19805352754">980-535-2754</a> · <a href="mailto:info@escritoriobm.com">info@escritoriobm.com</a></span>
+      <span class="bm-foot">C.C. Coconut Center, Pisos 2 y 3, Lechería, Venezuela<br><a href="tel:+584148241640">+58 (414) 824.1640</a></span>
     </div>
   </section>
 </div>

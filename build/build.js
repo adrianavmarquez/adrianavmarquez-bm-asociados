@@ -23,10 +23,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#152C40}
 ::selection{background:#C3D4C0;color:#152C40}
 a:focus-visible,button:focus-visible{outline:2px solid #C3D4C0;outline-offset:3px}
-[data-rv]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-[data-rv="1"]{transition-delay:.08s}[data-rv="2"]{transition-delay:.16s}[data-rv="3"]{transition-delay:.24s}
-[data-rv][data-in]{opacity:1;transform:none}
-@media (max-width:820px){header{gap:12px!important}header img{height:32px!important}header>a:last-child{padding:11px 14px!important;font-size:13px!important}}
+@media (max-width:820px){header{gap:12px!important}header img{height:32px!important}}
+@media (max-width:600px){header img{height:26px!important}.bm-menu summary{padding:0 12px}.bm-menu summary span{display:none}.bm-menu .bm-panel{position:fixed!important;left:16px!important;right:16px!important;top:76px!important;min-width:0!important}header .mg-cta,header .cf-cta,header .ej-cta{padding:13px 14px!important;font-size:13px!important;line-height:18px}}
 `;
 
 class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setState(s) { Object.assign(this.state, s); } }
