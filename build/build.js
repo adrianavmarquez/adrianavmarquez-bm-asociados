@@ -3,17 +3,18 @@ const path = require('path');
 const bmRender = require('./rt.js');
 
 const BASE = path.resolve(__dirname, '..');
+const SITE = process.env.URL || 'https://bm-asociados.netlify.app';
 const SRC = path.join(BASE, 'src');
 const OUT = path.join(BASE, 'site');
 
 const pages = [
-  { src: 'Sitio.dc.html', out: 'index.html',
+  { src: 'Sitio.dc.html', out: 'index.html', url: '/', wa: 'Hola BM, quiero hablar de lo mío.',
     title: 'BM & Asociados | Impuestos, contabilidad y consultoría en Charlotte y Lechería',
     desc: 'Taxes anuales, contabilidad mensual y consultoría financiera en Charlotte, North Carolina. Escritorio jurídico contable en Lechería, Venezuela. 35 años de trayectoria.' },
-  { src: 'Calendario.dc.html', out: 'tax-season/index.html',
+  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.',
     title: 'Tax season | BM & Asociados, Charlotte NC',
     desc: 'El calendario fiscal del año, de un vistazo. Preparación de taxes, bookkeeping y sales tax en Charlotte, en tu idioma.' },
-  { src: 'Escritorio.dc.html', out: 'escritorio-juridico/index.html',
+  { src: 'Escritorio.dc.html', out: 'escritorio-juridico/index.html', url: '/escritorio-juridico/', wa: 'Hola BM, escribo desde Venezuela y quiero hablar de lo mío.',
     title: 'Escritorio Jurídico Contable | BM & Asociados, Lechería',
     desc: 'Impuestos, declaraciones, auditorías, consultorías y estados financieros para personas y empresas en Venezuela. 35 años en Lechería, Anzoátegui.' }
 ];
@@ -21,13 +22,15 @@ const pages = [
 const FONT_CSS = `
 @font-face{font-family:'Archivo';font-style:normal;font-weight:900;font-stretch:100%;font-display:block;src:url(/assets/fonts/archivo-900.woff2) format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:block;src:url(/assets/fonts/plus-jakarta-sans-400-700.woff2) format('woff2')}
-@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:block;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
+@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
 `;
 const EXTRA_CSS = `
+.bm-bar{display:none}
+@media (max-width:820px){.bm-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:center;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#152C40;color:#E4DFCB;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:530;font-size:16px;text-decoration:none;box-shadow:0 -12px 32px rgba(0,0,0,.25)}#app>div{padding-bottom:72px}}
+
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#152C40}
 ::selection{background:#C3D4C0;color:#152C40}
-a:focus-visible,button:focus-visible{outline:2px solid #C3D4C0;outline-offset:3px}
 @media (max-width:820px){header{gap:12px!important}header img{height:32px!important}}
 @media (max-width:600px){header img{height:26px!important}.bm-menu summary{padding:0 12px}.bm-menu summary span{display:none}.bm-menu .bm-panel{position:fixed!important;left:16px!important;right:16px!important;top:76px!important;min-width:0!important}header .mg-cta,header .cf-cta,header .ej-cta{padding:13px 14px!important;font-size:13px!important;line-height:18px}}
 `;
@@ -48,6 +51,7 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'rt.js'), path.join(OUT, 'assets', 'rt.js'));
 fs.copyFileSync(path.join(BASE, 'brand', 'logo-horizontal-azul.svg'), path.join(OUT, 'assets', 'logo-azul.svg'));
 fs.copyFileSync(path.join(BASE, 'brand', 'logo-horizontal-marfil.svg'), path.join(OUT, 'assets', 'logo-marfil.svg'));
+fs.copyFileSync(path.join(BASE, 'brand', 'og.png'), path.join(OUT, 'assets', 'og.png'));
 fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(path.join(BASE, 'brand', 'fonts'))) fs.copyFileSync(path.join(BASE, 'brand', 'fonts', f), path.join(OUT, 'assets', 'fonts', f));
 fs.writeFileSync(path.join(OUT, 'assets', 'favicon.svg'),
@@ -72,6 +76,17 @@ for (const p of pages) {
 <title>${p.title.replace(/&/g, '&amp;')}</title>
 <meta name="description" content="${p.desc}">
 <meta name="theme-color" content="#152C40">
+<link rel="canonical" href="${SITE}${p.url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_US">
+<meta property="og:site_name" content="BM &amp; Asociados">
+<meta property="og:title" content="${p.title.replace(/&/g, '&amp;')}">
+<meta property="og:description" content="${p.desc}">
+<meta property="og:url" content="${SITE}${p.url}">
+<meta property="og:image" content="${SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +94,8 @@ for (const p of pages) {
 <style>${FONT_CSS}${css}${EXTRA_CSS}</style>
 </head>
 <body>
-<div id="app">${html}</div>
+<main id="app">${html}</main>
+<a class="bm-bar" href="https://wa.me/19805352754?text=${encodeURIComponent(p.wa)}" target="_blank" rel="noopener">Escríbenos por WhatsApp ↗</a>
 <script type="text/x-tpl" id="tpl">${tpl}</script>
 <script src="/assets/rt.js"></script>
 <script>

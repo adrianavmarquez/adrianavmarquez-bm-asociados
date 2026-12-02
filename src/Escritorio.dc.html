@@ -35,15 +35,18 @@ header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
 footer-link,.bm-foot a{display:inline-block;padding:12px 0}
 
 .bm-wrap{max-width:1520px;margin-inline:auto}
+.mg-chip,.mg-term,.cf-month{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;margin:0;color:inherit;text-align:inherit;line-height:inherit}
+.bm-nowrap{white-space:nowrap}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .bm-menu summary{min-width:44px;justify-content:center}
 header>a:first-child{padding:9px 0}
 .bm-foot a,.bm-tel{display:inline-block;padding:13px 0}
 .bm-short{display:none}
 @media (max-width:1100px){.bm-long{display:none}.bm-short{display:inline}}
-@media (max-width:1000px){header nav{display:none!important}.bm-menu{display:block}}
-@media (min-width:1001px){.bm-menu{display:none!important}}
+@media (max-width:1100px){header nav{display:none!important}.bm-menu{display:block}}
+@media (min-width:1101px){.bm-menu{display:none!important}}
 
+@media (max-width:600px){#servicios{padding-bottom:64px!important}}
 @media (max-width:820px){.ej-pad{padding-left:20px!important;padding-right:20px!important}.ej-row{grid-template-columns:40px 1fr!important}.ej-row>:last-child{grid-column:2}.ej-card{margin-top:8px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -79,7 +82,7 @@ header>a:first-child{padding:9px 0}
         <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.55">Impuestos, declaraciones, auditorías y estados financieros para personas y empresas en Venezuela. Con un equipo en Lechería que te atiende de frente y te conoce por tu nombre.</p>
       </div>
       <div class="ej-card" style="flex: 0 1 380px; margin-top: 56px; box-sizing: border-box; padding: 28px; border-radius: 22px; background: rgba(228,223,203,.1); border: 1px solid rgba(228,223,203,.34); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(250,249,245,.28), 0 36px 72px rgba(0,0,0,.35); animation: ejRise 1s .7s cubic-bezier(.2,.7,.2,1) both">
-        <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0"><span>Dónde estamos</span><span>Lechería</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0"><span>Dónde estamos</span><span>Lechería</span></div>
         <div style="margin-top: 16px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -.035em; line-height: 1; color: #FAF9F5">C.C. Coconut Center</div>
         <div style="margin-top: 10px; font-size: 16px; line-height: 1.5">Pisos 2 y 3, Av. Principal de Lechería.<br>Edo. Anzoátegui.</div>
         <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(228,223,203,.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
@@ -165,7 +168,8 @@ header>a:first-child{padding:9px 0}
     <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(56px, 11vw, 160px); letter-spacing: -.045em; line-height: .86">Hablemos<br>de lo tuyo.</h2>
     <div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
       <p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.55">Escríbenos por WhatsApp o llámanos al escritorio. La primera conversación es para entender tu caso y decirte por dónde empezar.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="ej-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20escribo%20desde%20Venezuela%20y%20quiero%20hablar%20de%20lo%20m%C3%ADo." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 17px; padding: 20px 32px; border-radius: 999px">Escríbenos por WhatsApp ↗</a><a class="ej-cta" href="tel:+584148241640" style="text-decoration: none; border: 1px solid #E4DFCB; color: #E4DFCB; font-weight: 530; font-size: 17px; padding: 19px 28px; border-radius: 999px">Llamar a Lechería</a></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="ej-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20escribo%20desde%20Venezuela%20y%20quiero%20hablar%20de%20lo%20m%C3%ADo." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 17px; padding: 20px 32px; border-radius: 999px">Escríbenos por <span class="bm-nowrap">WhatsApp ↗</span></a><a class="ej-cta" href="tel:+584148241640" style="text-decoration: none; border: 1px solid #E4DFCB; color: #E4DFCB; font-weight: 530; font-size: 17px; padding: 19px 28px; border-radius: 999px">Llamar a Lechería</a></div>
+    <p style="margin: 16px 0 0; font-size: 14px; color: #C3D4C0">El WhatsApp lo responde el equipo de BM desde Charlotte. Para hablar con el escritorio en Lechería, llama al +58 (414) 824.1640.</p>
     </div>
     <div style="margin-top: 96px; padding-top: 24px; border-top: 1px solid rgba(228,223,203,.25); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-start; font-size: 14px; line-height: 1.6">
       <img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 34px; width: auto">

@@ -48,7 +48,7 @@
     var inst = new Component({}), vals;
     rerender = function () {
       vals = inst.renderVals();
-      var t = document.createElement('div');
+      var t = document.createElement(app.tagName);
       t.innerHTML = bmRender(tpl, vals);
       morph(app, t);
     };
