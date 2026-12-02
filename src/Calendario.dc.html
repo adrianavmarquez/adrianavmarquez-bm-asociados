@@ -36,6 +36,9 @@ header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
 footer-link,.bm-foot a{display:inline-block;padding:12px 0}
 
 .bm-wrap{max-width:1520px;margin-inline:auto}
+[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px}
+.bm-skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:12px 16px;background:#152C40;color:#E4DFCB;border-radius:8px;font-weight:530}.bm-skip:focus{left:16px}
+.bm-eb{font-size:13px!important}
 [style*="background: #152C40"] :focus-visible,.bm-dark :focus-visible{outline-color:#E4DFCB!important;box-shadow:0 0 0 2px #152C40,0 0 0 7px #E4DFCB!important}
 
 :focus-visible{outline:3px solid #152C40!important;outline-offset:2px!important;box-shadow:0 0 0 2px #E4DFCB,0 0 0 7px #152C40!important}
@@ -71,8 +74,8 @@ header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!importan
 
     <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px"><div class="bm-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%">
       <a href="Sitio.dc.html" aria-label="BM & Asociados, página principal" style="display: block; line-height: 0"><img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
-      <nav class="cf-nav" aria-label="Principal" style="display: flex; gap: 28px; font-size: 15px; font-weight: 530"><a href="/" style="text-decoration: none; padding: 12px 0">Inicio</a><a href="/#necesito" style="text-decoration: none; padding: 12px 0">Qué necesitas</a><a href="/tax-season/" style="text-decoration: none; padding: 12px 0">Tax season</a><a href="/escritorio-juridico/" style="text-decoration: none; padding: 12px 0">Lechería</a></nav>
-      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#FAF9F5;color:#152C40;border:1px solid rgba(21,44,64,.25)"><a href="/">Inicio</a><a href="/#necesito">Qué necesitas</a><a href="/tax-season/">Tax season</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="cf-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
+      <nav class="cf-nav" aria-label="Principal" style="display: flex; gap: 28px; font-size: 15px; font-weight: 530"><a href="/" style="text-decoration: none; padding: 12px 0">Inicio</a><a href="/#necesito" style="text-decoration: none; padding: 12px 0">Qué necesitas</a><a href="/tax-season/" aria-current="page" style="text-decoration: none; padding: 12px 0">Calendario fiscal</a><a href="/escritorio-juridico/" style="text-decoration: none; padding: 12px 0">Lechería</a></nav>
+      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#FAF9F5;color:#152C40;border:1px solid rgba(21,44,64,.25)"><a href="/">Inicio</a><a href="/#necesito">Qué necesitas</a><a href="/tax-season/" aria-current="page">Calendario fiscal</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="cf-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
     </div></header>
 
     <div id="inicio" class="cf-pad" style="position: relative; padding: 72px 64px 88px"><div class="bm-wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
@@ -105,11 +108,11 @@ header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!importan
       </div>
     </div></div>
 
-    <div class="cf-pad" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px"><div class="bm-wrap cf-strip" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px">
+    <div class="cf-pad" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px"><div class="bm-wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px"><span class="bm-eb" style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0; padding: 20px 0">Escríbenos por WhatsApp sobre</span><div class="cf-strip" style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px">
       <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
-        <a class="cf-link" href="{{ s.wa }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp sobre {{ s.t }}" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }} <span aria-hidden="true">↗</span></a>
+        <a class="cf-link" href="{{ s.wa }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp sobre {{ s.t }}" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: inline-flex; gap: 8px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }} <span aria-hidden="true">↗</span></a>
       </sc-for>
-    </div></div>
+    </div></div></div>
   </section>
 
   <!-- CALENDARIO -->
@@ -134,9 +137,9 @@ header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!importan
       </div>
     </div>
 
-    <p style="margin: 14px 0 0; font-size: 14px">Los meses en marfil tienen fecha federal (un punto por fecha) y "Sigue" marca el mes de la próxima federal. El sales tax estatal vence el 20 de cada mes y lo verás en la lista de abajo.</p>
+    <p style="margin: 14px 0 0; font-size: 14px"><span style="display: inline-flex; gap: 8px; align-items: center; margin-right: 20px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #E4DFCB; border: 1px solid rgba(21,44,64,.55); display: inline-block"></span>mes con fecha federal (un punto por fecha)</span><span style="display: inline-flex; gap: 8px; align-items: center"><span aria-hidden="true" style="font-family: Archivo, sans-serif; font-weight: 900; color: #647787">20</span>sales tax estatal, cada mes</span></p>
 
-    <div id="detalle-mes" aria-live="polite" style="margin-top: 40px; scroll-margin-top: 16px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <div id="detalle-mes" aria-live="polite" style="margin-top: 40px; scroll-margin-top: 132px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
       <div style="flex: 0 0 auto; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5vw, 68px); letter-spacing: -.04em; line-height: 1; min-width: 280px">{{ selName }}</div>
       <div style="flex: 1 1 420px; display: flex; flex-direction: column">
         <sc-for list="{{ selItems }}" as="it" hint-placeholder-count="2">
@@ -237,7 +240,7 @@ class Component extends DCLogic {
     const selItems = F.filter((f) => f.m === sel).map((f) => ({ ...f, col: '#152C40', kind: 'Federal' })).concat([{ d: 20, t: 'Sales tax mensual en North Carolina', who: 'Negocios que declaran cada mes', svc: 'Sales tax', col: '#647787', kind: 'Estatal' }]).sort((a, b) => a.d - b.d);
     return {
       hoy: today.getDate() + ' de ' + MES[today.getMonth()] + ' de ' + today.getFullYear(),
-      next: { alsoFed: !!nx.state, fed: nxF.d + ' de ' + MES[nxF.m] + ', ' + nxF.t.toLowerCase(), org: nx.state ? 'NC · estatal' : 'IRS · federal', wa: 'https://wa.me/19805352754?text=' + encodeURIComponent('Hola BM, tengo pendiente esto: ' + nx.t.toLowerCase() + ' (' + nx.d + ' de ' + MES[nx.m] + '). Quiero ayuda.'), d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
+      next: { alsoFed: !!nx.state, fed: nxF.d + ' de ' + MES[nxF.m] + ', ' + nxF.t.toLowerCase(), org: nx.state ? 'NC · estatal' : 'IRS · federal', wa: 'https://wa.me/19805352754?text=' + encodeURIComponent('Hola BM, tengo pendiente esto: ' + nx.t + ' (vence el ' + nx.d + ' de ' + MES[nx.m] + '). Quiero ayuda.'), d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
       months,
       selName: cap(MES[sel]),
       selItems,

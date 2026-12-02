@@ -12,8 +12,8 @@ const pages = [
   { src: 'Sitio.dc.html', out: 'index.html', url: '/', wa: 'Hola BM, quiero hablar de lo mío.', ld: LD_BASE,
     title: 'BM & Asociados | Impuestos, contabilidad y consultoría en Charlotte y Lechería',
     desc: 'Taxes anuales, contabilidad mensual y consultoría financiera en Charlotte, North Carolina. Escritorio jurídico contable en Lechería, Venezuela. 35 años de trayectoria.' },
-  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.', ld: { ...LD_BASE, name: 'BM & Asociados · Tax season', url: 'https://bm-asociados.netlify.app/tax-season/' },
-    title: 'Tax season | BM & Asociados, Charlotte NC',
+  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.', ld: { ...LD_BASE, name: 'BM & Asociados · Calendario fiscal', url: 'https://bm-asociados.netlify.app/tax-season/' },
+    title: 'Calendario fiscal | BM & Asociados, Charlotte NC',
     desc: 'El calendario fiscal del año, de un vistazo. Preparación de taxes, bookkeeping y sales tax en Charlotte, en tu idioma.' },
   { src: 'Escritorio.dc.html', out: 'escritorio-juridico/index.html', url: '/escritorio-juridico/', wa: 'Hola BM, escribo desde Venezuela y quiero hablar de lo mío.', ld: { '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Escritorio Jurídico Contable Barrios Maza y Asociados', url: 'https://bm-asociados.netlify.app/escritorio-juridico/', telephone: '+58-414-824-1640', email: 'info@escritoriobm.com', address: { '@type': 'PostalAddress', streetAddress: 'C.C. Coconut Center, Pisos 2 y 3, Av. Principal de Lechería', addressLocality: 'Lechería', addressRegion: 'Anzoátegui', addressCountry: 'VE' }, parentOrganization: { '@type': 'Organization', name: 'BM & Asociados' } },
     title: 'Escritorio Jurídico Contable | BM & Asociados, Lechería',
@@ -100,6 +100,7 @@ for (const p of pages) {
 <style>${FONT_CSS}${css}${EXTRA_CSS}</style>
 </head>
 <body>
+<a class="bm-skip" href="#inicio">Saltar al contenido</a>
 <main id="app">${html}</main>
 <a class="bm-bar" href="https://wa.me/19805352754?text=${encodeURIComponent(p.wa)}" target="_blank" rel="noopener">Escríbenos por WhatsApp ↗</a>
 <script type="text/x-tpl" id="tpl">${tpl}</script>
