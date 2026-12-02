@@ -28,6 +28,7 @@ const FONT_CSS = `
 const EXTRA_CSS = `
 .bm-bar{display:none}
 @media (max-width:820px){.bm-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:center;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#152C40;color:#E4DFCB;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:530;font-size:16px;text-decoration:none;box-shadow:0 -12px 32px rgba(0,0,0,.25)}#app>div{padding-bottom:72px}}
+.bm-bar:focus-visible{outline-color:#E4DFCB!important;box-shadow:0 0 0 2px #152C40,0 0 0 7px #E4DFCB!important}
 
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#152C40}

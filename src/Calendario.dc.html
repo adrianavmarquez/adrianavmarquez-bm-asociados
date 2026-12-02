@@ -84,14 +84,15 @@ header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!importan
       </div>
 
       <!-- panel de vidrio -->
-      <div style="flex: 1 1 400px; max-width: 520px; box-sizing: border-box; padding: 32px; border-radius: 24px; background: rgba(228,223,203,.1); border: 1px solid rgba(228,223,203,.34); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(250,249,245,.28), 0 40px 80px rgba(0,0,0,.35); animation: cfPanel 1s .35s cubic-bezier(.2,.7,.2,1) both">
+      <div style="flex: 1 1 300px; min-width: 0; max-width: 520px; box-sizing: border-box; padding: clamp(22px, 5vw, 32px); border-radius: 24px; background: rgba(228,223,203,.1); border: 1px solid rgba(228,223,203,.34); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(250,249,245,.28), 0 40px 80px rgba(0,0,0,.35); animation: cfPanel 1s .35s cubic-bezier(.2,.7,.2,1) both">
         <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0"><span>Próximo vencimiento</span><span>{{ next.org }}</span></div>
         <div style="margin-top: 20px; display: flex; align-items: flex-end; gap: 18px">
-          <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 136px; letter-spacing: -.06em; line-height: .8; color: #FAF9F5">{{ next.d }}</span>
+          <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(88px, 30vw, 136px); letter-spacing: -.06em; line-height: .8; color: #FAF9F5">{{ next.d }}</span>
           <span style="padding-bottom: 6px; font-size: 20px; font-weight: 530; line-height: 1.25">{{ next.mes }}<br><span style="color: #C3D4C0">{{ next.anio }}</span></span>
         </div>
         <div style="margin-top: 24px; font-size: 20px; font-weight: 530; line-height: 1.35">{{ next.t }}</div>
         <div style="margin-top: 6px; font-size: 14px; color: #E4DFCB">{{ next.who }}</div>
+        <sc-if value="{{ next.alsoFed }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(228,223,203,.2); font-size: 14px; color: #C3D4C0">Próxima federal: <span style="color: #E4DFCB; font-weight: 530">{{ next.fed }}</span></div></sc-if>
 
         <div style="margin-top: 28px">
           <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Faltan</span><span style="font-weight: 530">{{ next.dias }}</span></div>
@@ -106,7 +107,7 @@ header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!importan
 
     <div class="cf-pad" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px"><div class="bm-wrap cf-strip" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px">
       <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
-        <a class="cf-link" href="{{ s.wa }}" target="_blank" rel="noopener" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }}</a>
+        <a class="cf-link" href="{{ s.wa }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp sobre {{ s.t }}" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }} <span aria-hidden="true">↗</span></a>
       </sc-for>
     </div></div>
   </section>
@@ -223,7 +224,7 @@ class Component extends DCLogic {
       const on = i === sel;
       return {
         ab,
-        tag: i === today.getMonth() ? 'Hoy' : (i === nxF.m && nxF.y === today.getFullYear() ? 'Sigue' : ' '),
+        tag: i === today.getMonth() && !(nxF.m === i && nxF.y === today.getFullYear()) ? 'Hoy' : (i === nxF.m ? 'Sigue' : ' '),
         dots: c === 0 ? ' ' : '●'.repeat(c),
         label: cap(MES[i]) + ', ' + (c === 0 ? 'solo sales tax' : (c === 1 ? '1 fecha federal' : c + ' fechas federales')),
         on: on ? 'true' : 'false',
@@ -236,7 +237,7 @@ class Component extends DCLogic {
     const selItems = F.filter((f) => f.m === sel).map((f) => ({ ...f, col: '#152C40', kind: 'Federal' })).concat([{ d: 20, t: 'Sales tax mensual en North Carolina', who: 'Negocios que declaran cada mes', svc: 'Sales tax', col: '#647787', kind: 'Estatal' }]).sort((a, b) => a.d - b.d);
     return {
       hoy: today.getDate() + ' de ' + MES[today.getMonth()] + ' de ' + today.getFullYear(),
-      next: { org: nx.state ? 'NC · estatal' : 'IRS · federal', wa: 'https://wa.me/19805352754?text=' + encodeURIComponent('Hola BM, tengo pendiente esto: ' + nx.t.toLowerCase() + ' (' + nx.d + ' de ' + MES[nx.m] + '). Quiero ayuda.'), d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
+      next: { alsoFed: !!nx.state, fed: nxF.d + ' de ' + MES[nxF.m] + ', ' + nxF.t.toLowerCase(), org: nx.state ? 'NC · estatal' : 'IRS · federal', wa: 'https://wa.me/19805352754?text=' + encodeURIComponent('Hola BM, tengo pendiente esto: ' + nx.t.toLowerCase() + ' (' + nx.d + ' de ' + MES[nx.m] + '). Quiero ayuda.'), d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
       months,
       selName: cap(MES[sel]),
       selItems,
