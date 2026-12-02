@@ -7,14 +7,15 @@ const SITE = process.env.URL || 'https://bm-asociados.netlify.app';
 const SRC = path.join(BASE, 'src');
 const OUT = path.join(BASE, 'site');
 
+const LD_BASE = { '@context': 'https://schema.org', '@type': 'AccountingService', name: 'BM & Asociados', url: 'https://bm-asociados.netlify.app/', email: 'info@escritoriobm.com', telephone: '+1-980-535-2754', availableLanguage: ['es', 'en'], areaServed: [{ '@type': 'City', name: 'Charlotte' }, { '@type': 'State', name: 'North Carolina' }], address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' }, sameAs: [] };
 const pages = [
-  { src: 'Sitio.dc.html', out: 'index.html', url: '/', wa: 'Hola BM, quiero hablar de lo mío.',
+  { src: 'Sitio.dc.html', out: 'index.html', url: '/', wa: 'Hola BM, quiero hablar de lo mío.', ld: LD_BASE,
     title: 'BM & Asociados | Impuestos, contabilidad y consultoría en Charlotte y Lechería',
     desc: 'Taxes anuales, contabilidad mensual y consultoría financiera en Charlotte, North Carolina. Escritorio jurídico contable en Lechería, Venezuela. 35 años de trayectoria.' },
-  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.',
+  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.', ld: { ...LD_BASE, '@type': 'WebPage', name: 'Tax season | BM & Asociados', isPartOf: { '@type': 'WebSite', url: 'https://bm-asociados.netlify.app/' } },
     title: 'Tax season | BM & Asociados, Charlotte NC',
     desc: 'El calendario fiscal del año, de un vistazo. Preparación de taxes, bookkeeping y sales tax en Charlotte, en tu idioma.' },
-  { src: 'Escritorio.dc.html', out: 'escritorio-juridico/index.html', url: '/escritorio-juridico/', wa: 'Hola BM, escribo desde Venezuela y quiero hablar de lo mío.',
+  { src: 'Escritorio.dc.html', out: 'escritorio-juridico/index.html', url: '/escritorio-juridico/', wa: 'Hola BM, escribo desde Venezuela y quiero hablar de lo mío.', ld: { '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Escritorio Jurídico Contable Barrios Maza y Asociados', url: 'https://bm-asociados.netlify.app/escritorio-juridico/', telephone: '+58-414-824-1640', email: 'info@escritoriobm.com', address: { '@type': 'PostalAddress', streetAddress: 'C.C. Coconut Center, Pisos 2 y 3, Av. Principal de Lechería', addressLocality: 'Lechería', addressRegion: 'Anzoátegui', addressCountry: 'VE' }, parentOrganization: { '@type': 'Organization', name: 'BM & Asociados' } },
     title: 'Escritorio Jurídico Contable | BM & Asociados, Lechería',
     desc: 'Impuestos, declaraciones, auditorías, consultorías y estados financieros para personas y empresas en Venezuela. 35 años en Lechería, Anzoátegui.' }
 ];
@@ -22,7 +23,7 @@ const pages = [
 const FONT_CSS = `
 @font-face{font-family:'Archivo';font-style:normal;font-weight:900;font-stretch:100%;font-display:block;src:url(/assets/fonts/archivo-900.woff2) format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:block;src:url(/assets/fonts/plus-jakarta-sans-400-700.woff2) format('woff2')}
-@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
+@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:block;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
 `;
 const EXTRA_CSS = `
 .bm-bar{display:none}
@@ -39,9 +40,9 @@ class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setSta
 
 function links(s) {
   return s
-    .replace(/href="Sitio\.dc\.html"/g, 'href="/"')
-    .replace(/href="Calendario\.dc\.html"/g, 'href="/tax-season/"')
-    .replace(/href="Escritorio\.dc\.html"/g, 'href="/escritorio-juridico/"')
+    .replace(/href="Sitio\.dc\.html(#[\w-]*)?"/g, 'href="/$1"')
+    .replace(/href="Calendario\.dc\.html(#[\w-]*)?"/g, 'href="/tax-season/$1"')
+    .replace(/href="Escritorio\.dc\.html(#[\w-]*)?"/g, 'href="/escritorio-juridico/$1"')
     .replace(/\/_blob\/548f1615624346f01bee156efb7c7fee/g, '/assets/logo-azul.svg')
     .replace(/\/_blob\/7a7d6cf49a0af55acbe84154651a1f44/g, '/assets/logo-marfil.svg');
 }
@@ -52,6 +53,9 @@ fs.copyFileSync(path.join(__dirname, 'rt.js'), path.join(OUT, 'assets', 'rt.js')
 fs.copyFileSync(path.join(BASE, 'brand', 'logo-horizontal-azul.svg'), path.join(OUT, 'assets', 'logo-azul.svg'));
 fs.copyFileSync(path.join(BASE, 'brand', 'logo-horizontal-marfil.svg'), path.join(OUT, 'assets', 'logo-marfil.svg'));
 fs.copyFileSync(path.join(BASE, 'brand', 'og.png'), path.join(OUT, 'assets', 'og.png'));
+fs.copyFileSync(path.join(BASE, 'brand', 'apple-touch-icon.png'), path.join(OUT, 'assets', 'apple-touch-icon.png'));
+fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pages.map((q) => '<url><loc>' + SITE + q.url + '</loc></url>').join('') + '</urlset>\n');
 fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(path.join(BASE, 'brand', 'fonts'))) fs.copyFileSync(path.join(BASE, 'brand', 'fonts', f), path.join(OUT, 'assets', 'fonts', f));
 fs.writeFileSync(path.join(OUT, 'assets', 'favicon.svg'),
@@ -87,7 +91,9 @@ for (const p of pages) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(p.ld)}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playwrite-it-trad-400.woff2" as="font" type="font/woff2" crossorigin>

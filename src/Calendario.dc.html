@@ -36,11 +36,13 @@ header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
 footer-link,.bm-foot a{display:inline-block;padding:12px 0}
 
 .bm-wrap{max-width:1520px;margin-inline:auto}
+:focus-visible{outline:3px solid #152C40!important;outline-offset:2px!important;box-shadow:0 0 0 2px #E4DFCB,0 0 0 7px #152C40!important}
+@media (max-width:600px){header .cf-cta{display:none!important}.bm-eyebrow,[style*="font-size: 12px; letter-spacing: .14em"]{font-size:13px!important}}
 .mg-chip,.mg-term,.cf-month{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;margin:0;color:inherit;text-align:inherit;line-height:inherit}
 .bm-nowrap{white-space:nowrap}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .bm-menu summary{min-width:44px;justify-content:center}
-header>a:first-child{padding:9px 0}
+header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!important;line-height:0}
 .bm-foot a,.bm-tel{display:inline-block;padding:13px 0}
 .bm-short{display:none}
 @media (max-width:1100px){.bm-long{display:none}.bm-short{display:inline}}
@@ -64,15 +66,11 @@ header>a:first-child{padding:9px 0}
       <svg viewBox="0 0 520 290" aria-hidden="true" style="flex: none; width: 150%; height: auto; margin-left: 8%; opacity: .1"><path fill="#E4DFCB" fill-rule="evenodd" d="M0 0 H170 C230 0 270 21 270 65 C270 101 252 124 218 136 C259 147 280 170 280 211 C280 260 244 290 182 290 H0 V112 H174 C195 112 205 103 205 87 C205 70 195 60 174 60 H0 Z M62 172 V230 H177 C200 230 212 220 212 201 C212 182 200 172 177 172 Z"/><path fill="#E4DFCB" d="M280 61 L343 118 L439 0 H520 V290 H445 V100 L344 220 L254 139 C272 119 280 94 280 61 Z"/></svg>
     </div>
 
-    <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px">
+    <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px"><div class="bm-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%">
       <a href="Sitio.dc.html" aria-label="BM & Asociados, página principal" style="display: block; line-height: 0"><img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
-      <nav class="cf-nav" aria-label="Principal" style="display: flex; gap: 36px; font-size: 15px; font-weight: 530">
-        <a href="#calendario" style="text-decoration: none; padding: 12px 0">Calendario fiscal</a>
-        <a href="#firma" style="text-decoration: none; padding: 12px 0">La firma</a>
-        <a href="Sitio.dc.html" style="text-decoration: none; padding: 12px 0">Charlotte</a>
-      </nav>
-      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú" aria-expanded="false"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#152C40;color:#E4DFCB;border:1px solid rgba(228,223,203,.25)"><a href="#calendario">Calendario fiscal</a><a href="#firma">La firma</a><a href="/">Charlotte</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="cf-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
-    </header>
+      <nav class="cf-nav" aria-label="Principal" style="display: flex; gap: 28px; font-size: 15px; font-weight: 530"><a href="/" style="text-decoration: none; padding: 12px 0">Inicio</a><a href="/#necesito" style="text-decoration: none; padding: 12px 0">Qué necesitas</a><a href="/tax-season/" style="text-decoration: none; padding: 12px 0">Tax season</a><a href="/escritorio-juridico/" style="text-decoration: none; padding: 12px 0">Lechería</a></nav>
+      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#152C40;color:#E4DFCB;border:1px solid rgba(228,223,203,.25)"><a href="/">Inicio</a><a href="/#necesito">Qué necesitas</a><a href="/tax-season/">Tax season</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="cf-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
+    </div></header>
 
     <div id="inicio" class="cf-pad" style="position: relative; padding: 72px 64px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
       <div style="flex: 1 1 420px; min-width: 0">
@@ -132,7 +130,7 @@ header>a:first-child{padding:9px 0}
       </div>
     </div>
 
-    <p style="margin: 14px 0 0; font-size: 14px">Cada punto es una fecha federal y "Sigue" marca el mes de la próxima. El sales tax estatal vence el 20 de cada mes y lo verás en la lista de abajo.</p>
+    <p style="margin: 14px 0 0; font-size: 14px">Los meses en marfil tienen fecha federal (un punto por fecha) y "Sigue" marca el mes de la próxima. El sales tax estatal vence el 20 de cada mes y lo verás en la lista de abajo.</p>
 
     <div id="detalle-mes" aria-live="polite" style="margin-top: 40px; scroll-margin-top: 16px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
       <div style="flex: 0 0 auto; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5vw, 68px); letter-spacing: -.04em; line-height: 1; min-width: 280px">{{ selName }}</div>
@@ -196,13 +194,13 @@ class Component extends DCLogic {
     const AB = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
     const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
     const F = [
-      { m: 0, d: 15, t: 'Cuarto pago estimado del año anterior', who: 'Independientes y negocios', svc: 'Taxes anuales' },
-      { m: 0, d: 31, t: 'Entrega de formularios W-2 y 1099-NEC', who: 'Negocios con empleados o contratistas', svc: 'Contabilidad mensual' },
-      { m: 2, d: 15, t: 'Declaración de partnerships y S corporations', who: 'Empresas', svc: 'Taxes anuales' },
-      { m: 3, d: 15, t: 'Declaración individual y primer pago estimado', who: 'Personas e independientes', svc: 'Taxes anuales' },
-      { m: 5, d: 15, t: 'Segundo pago estimado', who: 'Independientes y negocios', svc: 'Taxes anuales' },
-      { m: 8, d: 15, t: 'Tercer pago estimado', who: 'Independientes y negocios', svc: 'Taxes anuales' },
-      { m: 9, d: 15, t: 'Fecha límite para declaraciones individuales con prórroga', who: 'Personas e independientes', svc: 'Taxes anuales' }
+      { m: 0, d: 15, t: 'Cuarto pago estimado del año anterior', who: 'Si nadie te retiene impuestos, pagas por adelantado cada trimestre', svc: 'Taxes anuales' },
+      { m: 0, d: 31, t: 'Entrega de formularios W-2 y 1099-NEC', who: 'Lo que le entregas a cada empleado o contratista con lo que le pagaste', svc: 'Contabilidad mensual' },
+      { m: 2, d: 15, t: 'Declaración de partnerships y S corporations', who: 'Empresas con socios o registradas como S corp', svc: 'Taxes anuales' },
+      { m: 3, d: 15, t: 'Declaración individual y primer pago estimado', who: 'La declaración de todos y el primer adelanto del año nuevo', svc: 'Taxes anuales' },
+      { m: 5, d: 15, t: 'Segundo pago estimado', who: 'Segundo adelanto trimestral si nadie te retiene impuestos', svc: 'Taxes anuales' },
+      { m: 8, d: 15, t: 'Tercer pago estimado', who: 'Tercer adelanto trimestral si nadie te retiene impuestos', svc: 'Taxes anuales' },
+      { m: 9, d: 15, t: 'Fecha límite para declaraciones individuales con prórroga', who: 'Si pediste más tiempo en abril, hasta aquí llega', svc: 'Taxes anuales' }
     ];
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -224,7 +222,7 @@ class Component extends DCLogic {
         on: on ? 'true' : 'false',
         bg: on ? '#152C40' : (c ? '#E4DFCB' : 'transparent'),
         fg: on ? '#E4DFCB' : '#152C40',
-        bd: on ? '#152C40' : 'rgba(21,44,64,.3)',
+        bd: on ? '#152C40' : 'rgba(21,44,64,.55)',
         pick: () => { this.setState({ sel: i }); if (window.innerWidth < 900) setTimeout(() => { const el = document.getElementById('detalle-mes'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); }
       };
     });

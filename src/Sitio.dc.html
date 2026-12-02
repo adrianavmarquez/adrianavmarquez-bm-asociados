@@ -41,11 +41,13 @@ header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
 footer-link,.bm-foot a{display:inline-block;padding:12px 0}
 
 .bm-wrap{max-width:1520px;margin-inline:auto}
+:focus-visible{outline:3px solid #152C40!important;outline-offset:2px!important;box-shadow:0 0 0 2px #E4DFCB,0 0 0 7px #152C40!important}
+@media (max-width:600px){header .mg-cta{display:none!important}.bm-eyebrow,[style*="font-size: 12px; letter-spacing: .14em"]{font-size:13px!important}}
 .mg-chip,.mg-term,.cf-month{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;margin:0;color:inherit;text-align:inherit;line-height:inherit}
 .bm-nowrap{white-space:nowrap}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .bm-menu summary{min-width:44px;justify-content:center}
-header>a:first-child{padding:9px 0}
+header a[aria-label^="BM"]{padding:9px 0!important;display:inline-block!important;line-height:0}
 .bm-foot a,.bm-tel{display:inline-block;padding:13px 0}
 .bm-short{display:none}
 @media (max-width:1100px){.bm-long{display:none}.bm-short{display:inline}}
@@ -54,6 +56,7 @@ header>a:first-child{padding:9px 0}
 
 @media (max-width:1199px){.mg-steps{grid-template-columns:repeat(5,minmax(0,1fr))!important}.mg-node{margin-top:0!important;min-height:0!important;padding:18px!important}.mg-rail{display:none!important}}
 @media (max-width:899px){.mg-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mg-node:last-child{grid-column:1/-1}}
+@media (max-width:480px){.mg-steps{grid-template-columns:1fr!important}.mg-node{min-height:0!important}}
 @media (max-width:600px){.mg-frase{white-space:normal!important}.mg-h2{font-size:clamp(34px,9.5vw,108px)!important}.mg-pillline{display:none!important}.mg-pill{flex:1 1 auto!important;max-width:100%;justify-content:center;text-align:center}.mg-pill span{white-space:normal}.mg-svc{flex:1 1 100%!important}}
 @media (max-width:899px){.mg-chips{flex-wrap:wrap!important}.mg-chip{font-size:15px!important}}
 @media (max-width:820px){.mg-pad{padding-left:20px!important;padding-right:20px!important}.mg-node{margin-top:0!important}.mg-val{margin-left:0!important}.mg-right{text-align:left!important}}
@@ -65,19 +68,13 @@ header>a:first-child{padding:9px 0}
 
   <!-- PORTADA: EL MONOGRAMA -->
   <section>
-    <header class="mg-pad" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px">
+    <header class="mg-pad" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px"><div class="bm-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%">
       <a href="#inicio" aria-label="BM & Asociados, inicio" style="display: block; line-height: 0"><img src="/_blob/548f1615624346f01bee156efb7c7fee" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
-      <nav class="mg-nav" aria-label="Principal" style="display: flex; gap: 24px; font-size: 15px; font-weight: 530">
-        <a href="#necesito" style="text-decoration: none; padding: 12px 0">Qué necesitas</a>
-        <a href="#ciclo" style="text-decoration: none; padding: 12px 0">Cómo acompañamos</a>
-        <a href="#alla" style="text-decoration: none; padding: 12px 0">De allá para acá</a>
-        <a href="Calendario.dc.html" style="text-decoration: none; padding: 12px 0">Tax season</a>
-        <a href="Escritorio.dc.html" style="text-decoration: none; padding: 12px 0">Lechería</a>
-      </nav>
-      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú" aria-expanded="false"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#FAF9F5;color:#152C40;border:1px solid rgba(21,44,64,.25)"><a href="#necesito">Qué necesitas</a><a href="#ciclo">Cómo acompañamos</a><a href="#alla">De allá para acá</a><a href="/tax-season/">Tax season</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20lo%20m%C3%ADo." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="mg-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20lo%20m%C3%ADo." target="_blank" rel="noopener" style="text-decoration: none; background: #152C40; color: #E4DFCB; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
-    </header>
+      <nav class="mg-nav" aria-label="Principal" style="display: flex; gap: 28px; font-size: 15px; font-weight: 530"><a href="/" style="text-decoration: none; padding: 12px 0">Inicio</a><a href="/#necesito" style="text-decoration: none; padding: 12px 0">Qué necesitas</a><a href="/tax-season/" style="text-decoration: none; padding: 12px 0">Tax season</a><a href="/escritorio-juridico/" style="text-decoration: none; padding: 12px 0">Lechería</a></nav>
+      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#FAF9F5;color:#152C40;border:1px solid rgba(21,44,64,.25)"><a href="/">Inicio</a><a href="/#necesito">Qué necesitas</a><a href="/tax-season/">Tax season</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20lo%20m%C3%ADo." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="mg-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20lo%20m%C3%ADo." target="_blank" rel="noopener" style="text-decoration: none; background: #152C40; color: #E4DFCB; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
+    </div></header>
 
-    <div id="inicio" class="mg-pad" style="padding: 48px 64px 56px"><div class="bm-wrap"><div style="font-size: 14px; font-weight: 530; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 28px">Contadores en Charlotte, NC · En español · 35 años desde Lechería, VE</div><div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+    <div id="inicio" class="mg-pad" style="padding: 48px 64px 56px"><div class="bm-wrap"><div class="bm-eyebrow" style="font-size: 14px; font-weight: 530; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 28px">Contadores en Charlotte, NC · En español · 35 años desde Lechería, VE</div><div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
       <h1 style="margin: 0; flex: 1 1 520px; max-width: 820px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(44px, 6.4vw, 92px); letter-spacing: -.04em; line-height: .92; animation: mgRise .8s cubic-bezier(.2,.7,.2,1) both">Detrás de cada número, hay una decisión.</h1>
       <div style="flex: 0 1 340px; animation: mgRise .8s .2s cubic-bezier(.2,.7,.2,1) both">
         <div style="font-family: 'Playwrite IT Trad', cursive; font-size: 22px; transform: rotate(-2deg); transform-origin: left">Y detrás, alguien que la revisa contigo.</div>
@@ -142,7 +139,7 @@ header>a:first-child{padding:9px 0}
         <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
           <div class="mg-node" style="box-sizing: border-box; margin-top: {{ s.mt }}; padding: 24px; min-height: 196px; border-radius: 18px; background: {{ s.bg }}; border: 1px solid {{ s.bd }}; transform: {{ s.tf }}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(250,249,245,.14)">
             <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .14em"><span aria-hidden="true" style="width: 7px; height: 7px; background: {{ s.dot }}; display: inline-block"></span>{{ s.n }}</div>
-            <div style="margin-top: 18px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 26px; letter-spacing: -.03em">{{ s.t }}</div>
+            <div style="margin-top: 18px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(19px, 2.2vw, 26px); letter-spacing: -.03em; overflow-wrap: anywhere">{{ s.t }}</div>
             <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #E4DFCB">{{ s.d }}</p>
           </div>
         </sc-for>
@@ -176,7 +173,7 @@ header>a:first-child{padding:9px 0}
   </section>
 
   <!-- DE ALLÁ PARA ACÁ -->
-  <section id="alla" style="background: #152C40; color: #E4DFCB">
+  <section id="alla" style="background: #152C40; color: #E4DFCB"><div class="bm-wrap">
     <div class="mg-pad" style="padding: 120px 64px 0">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0">
         <span>Lechería · Charlotte</span>
@@ -208,10 +205,10 @@ header>a:first-child{padding:9px 0}
     <div class="mg-pad" style="padding: 32px 64px 64px; border-top: 1px solid rgba(228,223,203,.2)">
       <p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.5; font-weight: 530">Tengas la empresa allá o el trabajo acá, hablas con una sola firma que conoce los dos sistemas porque trabaja con los dos todos los días.</p>
     </div>
-  </section>
+  </div></section>
 
   <!-- DOS ORILLAS -->
-  <section id="orillas" style="display: flex; flex-wrap: wrap">
+  <section id="orillas" style="display: flex; flex-wrap: wrap"><div class="bm-wrap" style="display: flex; flex-wrap: wrap; width: 100%">
     <div class="mg-pad" style="flex: 1 1 420px; background: #E4DFCB; padding: 96px 64px 88px; box-sizing: border-box">
       <div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase">Allá · VE · Escritorio jurídico contable</div>
       <h3 style="margin: 20px 0 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(48px, 6.6vw, 96px); letter-spacing: -.04em; line-height: .9">Lechería.</h3>
@@ -245,7 +242,7 @@ header>a:first-child{padding:9px 0}
       <p style="margin: 36px 0 0; font-size: 15px; line-height: 1.6">Charlotte, North Carolina, Estados Unidos.<br><a href="tel:+19805352754" style="font-weight: 530; display: inline-block; padding: 10px 0">980-535-2754</a> · <a href="mailto:info@escritoriobm.com" style="font-weight: 530; display: inline-block; padding: 10px 0">info@escritoriobm.com</a></p>
       <a class="mg-cta" href="Calendario.dc.html" style="display: inline-block; margin-top: 24px; text-decoration: none; background: #152C40; color: #E4DFCB; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px">Ver el calendario fiscal ↗</a>
     </div>
-  </section>
+  </div></section>
 
   <!-- GLOSARIO -->
   <section id="glosario" class="mg-pad" style="background: #152C40; color: #E4DFCB; padding: 120px 64px">
@@ -267,7 +264,7 @@ header>a:first-child{padding:9px 0}
         </sc-for>
       </div>
 
-      <div id="glosario-panel" aria-live="polite" style="flex: 1 1 380px; position: relative; border-radius: 24px; padding: 40px; box-sizing: border-box; background: rgba(228,223,203,.07); border: 1px solid rgba(228,223,203,.24); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(250,249,245,.18), 0 30px 60px rgba(0,0,0,.25)">
+      <div id="glosario-panel" aria-live="polite" style="scroll-margin-top: 16px; flex: 1 1 380px; position: relative; border-radius: 24px; padding: 40px; box-sizing: border-box; background: rgba(228,223,203,.07); border: 1px solid rgba(228,223,203,.24); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(250,249,245,.18), 0 30px 60px rgba(0,0,0,.25)">
         <div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0">En Estados Unidos</div>
         <div style="margin-top: 16px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(34px, 4vw, 54px); letter-spacing: -.035em; line-height: 1">{{ term.us }}</div>
         <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.55">{{ term.txt }}</p>
@@ -308,7 +305,8 @@ class Component extends DCLogic {
     if (calm) return;
     const sec = document.getElementById('ciclo'); let visible = true;
     if (sec && 'IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(sec);
-    this.timer = setInterval(() => { if (!document.hidden && visible) this.setState({ step: (this.state.step + 1) % 5 }); }, 1900);
+    let ticks = 0;
+    this.timer = setInterval(() => { if (!document.hidden && visible) { this.setState({ step: (this.state.step + 1) % 5 }); if (++ticks >= 10) clearInterval(this.timer); } }, 1900);
   }
   componentWillUnmount() { clearInterval(this.timer); }
   renderVals() {
@@ -358,7 +356,7 @@ class Component extends DCLogic {
       on: i === ti ? 'true' : 'false',
       bg: i === ti ? '#E4DFCB' : 'transparent',
       fg: i === ti ? '#152C40' : '#E4DFCB',
-      pick: () => { this.setState({ term: i }); if (window.innerWidth < 900) setTimeout(() => { const el = document.getElementById('glosario-panel'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
+      pick: () => { this.setState({ term: i }); if (window.innerWidth < 900) setTimeout(() => { const el = document.getElementById('glosario-panel'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); }
     }));
     const mk = (a) => a.map((t, i) => ({ n: '0' + (i + 1), t }));
     return {
