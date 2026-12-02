@@ -54,6 +54,13 @@
     };
     rerender();
     if (inst.componentDidMount) inst.componentDidMount();
+    document.querySelectorAll('details.bm-menu').forEach(function (d) {
+      var sum = d.querySelector('summary');
+      d.addEventListener('toggle', function () { sum.setAttribute('aria-expanded', d.open ? 'true' : 'false'); });
+      d.querySelectorAll('.bm-panel a').forEach(function (a) { a.addEventListener('click', function () { d.open = false; }); });
+      document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+    });
     app.addEventListener('click', function (e) {
       var el = e.target.closest('[data-click]');
       if (!el) return;

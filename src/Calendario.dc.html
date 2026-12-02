@@ -31,12 +31,23 @@ a{color:inherit}a:hover{color:inherit}
 .bm-menu .bm-panel a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:530;min-height:44px;box-sizing:border-box}
 .bm-menu .bm-panel a:hover{background:rgba(127,127,127,.15)}
 header nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:1100px){header nav{gap:16px!important}}
 header>a:last-child{min-height:44px;display:inline-flex;align-items:center}
 footer-link,.bm-foot a{display:inline-block;padding:12px 0}
-@media (max-width:1100px){header nav{display:none!important}.bm-menu{display:block}}
+
+.bm-wrap{max-width:1520px;margin-inline:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bm-menu summary{min-width:44px;justify-content:center}
+header>a:first-child{padding:9px 0}
+.bm-foot a,.bm-tel{display:inline-block;padding:13px 0}
+.bm-short{display:none}
+@media (max-width:1100px){.bm-long{display:none}.bm-short{display:inline}}
+@media (max-width:1000px){header nav{display:none!important}.bm-menu{display:block}}
+@media (min-width:1001px){.bm-menu{display:none!important}}
+
 @media (max-width:899px){.cf-months{grid-template-columns:repeat(6,minmax(0,1fr))!important}.cf-month{height:112px!important}}
 @media (max-width:479px){.cf-months{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media (max-width:1023px){.cf-strip{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}}
+@media (max-width:1023px){.cf-strip{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}}
 @media (max-width:820px){.cf-led{grid-template-columns:1fr!important}.cf-led>:last-child{text-align:left!important;justify-self:start!important}.cf-ledh{display:none!important}.cf-pad{padding-left:20px!important;padding-right:20px!important}}
 @media (max-width:1099px){.cf-photo{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -52,12 +63,12 @@ footer-link,.bm-foot a{display:inline-block;padding:12px 0}
 
     <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 64px">
       <a href="Sitio.dc.html" aria-label="BM & Asociados, página principal" style="display: block; line-height: 0"><img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
-      <nav class="cf-nav" style="display: flex; gap: 36px; font-size: 15px; font-weight: 530">
+      <nav class="cf-nav" aria-label="Principal" style="display: flex; gap: 36px; font-size: 15px; font-weight: 530">
         <a href="#calendario" style="text-decoration: none; padding: 12px 0">Calendario fiscal</a>
         <a href="#firma" style="text-decoration: none; padding: 12px 0">La firma</a>
-        <a href="Sitio.dc.html" style="text-decoration: none; padding: 12px 0">Sitio principal</a>
+        <a href="Sitio.dc.html" style="text-decoration: none; padding: 12px 0">Charlotte</a>
       </nav>
-      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#152C40;color:#E4DFCB;border:1px solid rgba(228,223,203,.25)"><a href="#calendario">Calendario fiscal</a><a href="#firma">La firma</a><a href="/">Sitio principal</a><a href="/escritorio-juridico/">Venezuela</a><a href="https://wa.me/19805352754">Hablemos de lo tuyo</a></div></details><a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap">Hablemos de lo tuyo</a></div>
+      <div style="display: flex; align-items: center; gap: 10px"><details class="bm-menu"><summary aria-label="Abrir menú" aria-expanded="false"><span>Menú</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div class="bm-panel" style="background:#152C40;color:#E4DFCB;border:1px solid rgba(228,223,203,.25)"><a href="#calendario">Calendario fiscal</a><a href="#firma">La firma</a><a href="/">Charlotte</a><a href="/escritorio-juridico/">Lechería</a><a href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></details><a class="cf-cta" href="https://wa.me/19805352754?text=Hola%20BM%2C%20quiero%20hablar%20de%20mis%20taxes." target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap"><span class="bm-long">Escríbenos por WhatsApp</span><span class="bm-short">WhatsApp</span></a></div>
     </header>
 
     <div id="inicio" class="cf-pad" style="position: relative; padding: 72px 64px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
@@ -70,35 +81,35 @@ footer-link,.bm-foot a{display:inline-block;padding:12px 0}
 
       <!-- panel de vidrio -->
       <div style="flex: 1 1 400px; max-width: 520px; box-sizing: border-box; padding: 32px; border-radius: 24px; background: rgba(228,223,203,.1); border: 1px solid rgba(228,223,203,.34); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(250,249,245,.28), 0 40px 80px rgba(0,0,0,.35); animation: cfPanel 1s .35s cubic-bezier(.2,.7,.2,1) both">
-        <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0"><span>Próxima fecha federal</span><span>BM / 01</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0"><span>Próxima fecha federal</span><span>IRS</span></div>
         <div style="margin-top: 20px; display: flex; align-items: flex-end; gap: 18px">
           <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 136px; letter-spacing: -.06em; line-height: .8; color: #FAF9F5">{{ next.d }}</span>
           <span style="padding-bottom: 6px; font-size: 20px; font-weight: 530; line-height: 1.25">{{ next.mes }}<br><span style="color: #C3D4C0">{{ next.anio }}</span></span>
         </div>
         <div style="margin-top: 24px; font-size: 20px; font-weight: 530; line-height: 1.35">{{ next.t }}</div>
-        <div style="margin-top: 6px; font-size: 14px; color: #C3D4C0">{{ next.who }}</div>
+        <div style="margin-top: 6px; font-size: 14px; color: #E4DFCB">{{ next.who }}</div>
 
         <div style="margin-top: 28px">
-          <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Faltan</span><span style="font-weight: 530">{{ next.dias }}</span></div>
-          <div aria-hidden="true" style="margin-top: 10px; height: 4px; border-radius: 2px; background: rgba(228,223,203,.2); overflow: hidden"><div style="height: 100%; width: {{ next.pct }}; background: #C3D4C0; transform-origin: left; animation: cfFill 1.4s .9s cubic-bezier(.2,.7,.2,1) both"></div></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Faltan</span><span style="font-weight: 530">{{ next.dias }}</span></div>
         </div>
 
         <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(228,223,203,.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
           <span style="font-size: 14px">Lo vemos en <span style="font-weight: 530">{{ next.svc }}</span></span>
-          <a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 14px; padding: 14px 20px; border-radius: 999px">Hablemos de lo tuyo ↗</a>
+          <a class="cf-cta" href="{{ next.wa }}" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 14px; padding: 14px 20px; border-radius: 999px">Escríbenos por WhatsApp ↗</a>
         </div>
       </div>
     </div>
 
     <div class="cf-pad cf-strip" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px">
       <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
-        <a class="cf-link" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }}</a>
+        <a class="cf-link" href="{{ s.wa }}" target="_blank" rel="noopener" style="box-sizing: border-box; text-decoration: none; padding: 20px 0; min-height: 44px; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }}</a>
       </sc-for>
     </div>
   </section>
 
   <!-- CALENDARIO -->
   <section id="calendario" class="cf-pad" style="padding: 120px 64px">
+<div class="bm-wrap">
     <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
       <h2 style="margin: 0; max-width: 760px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -.04em; line-height: .92">El año fiscal,<br>de un vistazo.</h2>
       <p style="margin: 0; max-width: 340px; font-size: 16px; line-height: 1.55">Toca un mes para ver qué vence y con qué servicio te acompañamos.</p>
@@ -108,44 +119,39 @@ footer-link,.bm-foot a{display:inline-block;padding:12px 0}
       <div class="cf-months" role="group" aria-label="Meses del año" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px">
         <sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
           <button class="cf-month" type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" aria-label="{{ m.label }}" style="all: unset; box-sizing: border-box; cursor: pointer; height: 132px; padding: 14px 10px; border-radius: 12px; border: 1px solid {{ m.bd }}; background: {{ m.bg }}; color: {{ m.fg }}; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
-            <span style="display: block; height: 14px; font-size: 10px; line-height: 14px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap">{{ m.tag }}</span>
+            <span style="display: block; height: 14px; font-size: 12px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap">{{ m.tag }}</span>
             <span style="display: block">
               <span style="display: block; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap">{{ m.ab }}</span>
-              <span aria-hidden="true" style="display: block; margin-top: 8px; height: 10px; font-size: 9px; line-height: 10px; letter-spacing: 4px; white-space: nowrap">{{ m.dots }}</span>
+              <span aria-hidden="true" style="display: block; margin-top: 8px; height: 12px; font-size: 11px; line-height: 12px; letter-spacing: 4px; white-space: nowrap">{{ m.dots }}</span>
             </span>
           </button>
         </sc-for>
       </div>
     </div>
 
-    <p style="margin: 14px 0 0; font-size: 13px">Cada punto es una fecha federal. "Sigue" marca el mes de la próxima.</p>
+    <p style="margin: 14px 0 0; font-size: 14px">Cada punto es una fecha federal. "Sigue" marca el mes de la próxima. El sales tax estatal (día 20) aparece en gris en cada mes.</p>
 
     <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
       <div style="flex: 0 0 auto; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5vw, 68px); letter-spacing: -.04em; line-height: 1; min-width: 280px">{{ selName }}</div>
       <div style="flex: 1 1 420px; display: flex; flex-direction: column">
         <sc-for list="{{ selItems }}" as="it" hint-placeholder-count="2">
           <div style="display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid rgba(21,44,64,.3)">
-            <span style="flex: 0 0 64px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 44px; letter-spacing: -.04em; line-height: 1">{{ it.d }}</span>
+            <span style="flex: 0 0 64px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 44px; letter-spacing: -.04em; line-height: 1; color: {{ it.col }}">{{ it.d }}</span>
             <span style="flex: 1">
               <span style="display: block; font-size: 19px; font-weight: 530; line-height: 1.35">{{ it.t }}</span>
-              <span style="display: block; margin-top: 4px; font-size: 14px">{{ it.who }} · Lo vemos en {{ it.svc }}</span>
+              <span style="display: block; margin-top: 4px; font-size: 14px">{{ it.who }} · {{ it.kind }} · Lo vemos en {{ it.svc }}</span>
             </span>
           </div>
         </sc-for>
-        <sc-if value="{{ selEmpty }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; padding: 20px 0; border-top: 1px solid rgba(21,44,64,.3); font-size: 19px; font-weight: 530; line-height: 1.4">Sin fechas federales habituales este mes. Buen momento para poner los libros al día.</p>
-        </sc-if>
-        <div style="display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid rgba(21,44,64,.3)">
-          <span style="flex: 0 0 64px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 44px; letter-spacing: -.04em; line-height: 1; color: #647787">20</span>
-          <span style="flex: 1; font-size: 16px; line-height: 1.45">Sales tax mensual en North Carolina, si tu negocio declara cada mes.</span>
-        </div>
       </div>
     </div>
-    <p style="margin: 40px 0 0; font-size: 13px; line-height: 1.55; max-width: 640px">Fechas federales habituales para contribuyentes de año calendario. Si caen en fin de semana o feriado, pasan al siguiente día hábil.</p>
+    <p style="margin: 40px 0 0; font-size: 14px; line-height: 1.55; max-width: 640px">Fechas federales habituales para contribuyentes de año calendario. Si caen en fin de semana o feriado, pasan al siguiente día hábil.</p>
+  </div>
   </section>
 
   <!-- LA FIRMA, COMO ASIENTOS -->
   <section id="firma" class="cf-pad" style="background: #E4DFCB; padding: 120px 64px 48px">
+<div class="bm-wrap">
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: baseline; justify-content: space-between">
       <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -.04em; line-height: .92">Cada registro<br>tiene su lugar.</h2>
       <div style="font-family: 'Playwrite IT Trad', cursive; font-size: 22px; transform: rotate(-2deg)">El tuyo es el siguiente.</div>
@@ -170,11 +176,12 @@ footer-link,.bm-foot a{display:inline-block;padding:12px 0}
       </div>
     </div>
 
-    <div style="margin-top: 88px; padding-top: 24px; border-top: 1px solid rgba(21,44,64,.3); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-start; font-size: 13px; line-height: 1.6">
+    <div style="margin-top: 88px; padding-top: 24px; border-top: 1px solid rgba(21,44,64,.3); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-start; font-size: 14px; line-height: 1.6">
       <img src="/_blob/548f1615624346f01bee156efb7c7fee" alt="BM & Asociados" style="height: 34px; width: auto">
       <span class="bm-foot">Charlotte, North Carolina<br><a href="tel:+19805352754">980-535-2754</a> · <a href="mailto:info@escritoriobm.com">info@escritoriobm.com</a></span>
       <span class="bm-foot">C.C. Coconut Center, Pisos 2 y 3, Lechería, Venezuela<br><a href="tel:+584148241640">+58 (414) 824.1640</a></span>
     </div>
+  </div>
   </section>
 </div>
 </x-dc>
@@ -218,15 +225,15 @@ class Component extends DCLogic {
         pick: () => this.setState({ sel: i })
       };
     });
-    const selItems = F.filter((f) => f.m === sel);
+    const selItems = F.filter((f) => f.m === sel).map((f) => ({ ...f, col: '#152C40', kind: 'Federal' })).concat([{ d: 20, t: 'Sales tax mensual en North Carolina', who: 'Negocios que declaran cada mes', svc: 'Sales tax', col: '#647787', kind: 'Estatal' }]).sort((a, b) => a.d - b.d);
     return {
       hoy: today.getDate() + ' de ' + MES[today.getMonth()] + ' de ' + today.getFullYear(),
-      next: { d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
+      next: { wa: 'https://wa.me/19805352754?text=' + encodeURIComponent('Hola BM, quiero preparar ' + nx.t.toLowerCase() + ' (' + nx.d + ' de ' + MES[nx.m] + ').'), d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
       months,
       selName: cap(MES[sel]),
       selItems,
       selEmpty: selItems.length === 0,
-      svcs: ['Taxes anuales', 'Contabilidad mensual', 'Consultoría financiera', 'Tu empresa', 'Sales tax'].map((t, i) => ({ n: '0' + (i + 1), t }))
+      svcs: ['Taxes anuales', 'Contabilidad mensual', 'Consultoría financiera', 'Tu empresa', 'Sales tax'].map((t, i) => ({ n: '0' + (i + 1), t, wa: 'https://wa.me/19805352754?text=' + encodeURIComponent('Hola BM, quiero información sobre ' + t.toLowerCase() + ' en Charlotte.') }))
     };
   }
 }

@@ -18,6 +18,11 @@ const pages = [
     desc: 'Impuestos, declaraciones, auditorías, consultorías y estados financieros para personas y empresas en Venezuela. 35 años en Lechería, Anzoátegui.' }
 ];
 
+const FONT_CSS = `
+@font-face{font-family:'Archivo';font-style:normal;font-weight:900;font-stretch:100%;font-display:block;src:url(/assets/fonts/archivo-900.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:block;src:url(/assets/fonts/plus-jakarta-sans-400-700.woff2) format('woff2')}
+@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:block;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
+`;
 const EXTRA_CSS = `
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#152C40}
@@ -43,13 +48,14 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'rt.js'), path.join(OUT, 'assets', 'rt.js'));
 fs.copyFileSync(path.join(BASE, 'brand', 'logo-horizontal-azul.svg'), path.join(OUT, 'assets', 'logo-azul.svg'));
 fs.copyFileSync(path.join(BASE, 'brand', 'logo-horizontal-marfil.svg'), path.join(OUT, 'assets', 'logo-marfil.svg'));
+fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
+for (const f of fs.readdirSync(path.join(BASE, 'brand', 'fonts'))) fs.copyFileSync(path.join(BASE, 'brand', 'fonts', f), path.join(OUT, 'assets', 'fonts', f));
 fs.writeFileSync(path.join(OUT, 'assets', 'favicon.svg'),
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -175 640 640"><rect x="-60" y="-175" width="640" height="640" rx="120" fill="#152C40"/><path fill="#E4DFCB" fill-rule="evenodd" d="M0 0 H170 C230 0 270 21 270 65 C270 101 252 124 218 136 C259 147 280 170 280 211 C280 260 244 290 182 290 H0 V112 H174 C195 112 205 103 205 87 C205 70 195 60 174 60 H0 Z M62 172 V230 H177 C200 230 212 220 212 201 C212 182 200 172 177 172 Z"/><path fill="#E4DFCB" d="M280 61 L343 118 L439 0 H520 V290 H445 V100 L344 220 L254 139 C272 119 280 94 280 61 Z"/></svg>');
 
 for (const p of pages) {
   const raw = fs.readFileSync(path.join(SRC, p.src), 'utf8');
   const helmet = raw.match(/<helmet>([\s\S]*?)<\/helmet>/)[1];
-  const fonts = helmet.match(/<link[^>]*>/)[0];
   const css = helmet.match(/<style>([\s\S]*?)<\/style>/)[1];
   const tpl = links(raw.slice(raw.indexOf('</helmet>') + 9, raw.indexOf('</x-dc>')).trim());
   const logic = raw.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1].trim();
@@ -67,10 +73,10 @@ for (const p of pages) {
 <meta name="description" content="${p.desc}">
 <meta name="theme-color" content="#152C40">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-${fonts}
-<style>${css}${EXTRA_CSS}</style>
+<link rel="preload" href="/assets/fonts/archivo-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playwrite-it-trad-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>${FONT_CSS}${css}${EXTRA_CSS}</style>
 </head>
 <body>
 <div id="app">${html}</div>
