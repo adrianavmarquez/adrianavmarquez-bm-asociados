@@ -7,12 +7,12 @@ const SITE = process.env.URL || 'https://bm-asociados.netlify.app';
 const SRC = path.join(BASE, 'src');
 const OUT = path.join(BASE, 'site');
 
-const LD_BASE = { '@context': 'https://schema.org', '@type': 'AccountingService', name: 'BM & Asociados', url: 'https://bm-asociados.netlify.app/', email: 'info@escritoriobm.com', telephone: '+1-980-535-2754', availableLanguage: ['es', 'en'], areaServed: [{ '@type': 'City', name: 'Charlotte' }, { '@type': 'State', name: 'North Carolina' }], address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' }, sameAs: [] };
+const LD_BASE = { '@context': 'https://schema.org', '@type': 'AccountingService', name: 'BM & Asociados', url: 'https://bm-asociados.netlify.app/', email: 'info@escritoriobm.com', telephone: '+1-980-535-2754', availableLanguage: ['es', 'en'], areaServed: [{ '@type': 'City', name: 'Charlotte' }, { '@type': 'State', name: 'North Carolina' }], address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' } };
 const pages = [
   { src: 'Sitio.dc.html', out: 'index.html', url: '/', wa: 'Hola BM, quiero hablar de lo mío.', ld: LD_BASE,
     title: 'BM & Asociados | Impuestos, contabilidad y consultoría en Charlotte y Lechería',
     desc: 'Taxes anuales, contabilidad mensual y consultoría financiera en Charlotte, North Carolina. Escritorio jurídico contable en Lechería, Venezuela. 35 años de trayectoria.' },
-  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.', ld: { ...LD_BASE, '@type': 'WebPage', name: 'Tax season | BM & Asociados', isPartOf: { '@type': 'WebSite', url: 'https://bm-asociados.netlify.app/' } },
+  { src: 'Calendario.dc.html', out: 'tax-season/index.html', url: '/tax-season/', wa: 'Hola BM, quiero hablar de mis taxes.', ld: { ...LD_BASE, name: 'BM & Asociados · Tax season', url: 'https://bm-asociados.netlify.app/tax-season/' },
     title: 'Tax season | BM & Asociados, Charlotte NC',
     desc: 'El calendario fiscal del año, de un vistazo. Preparación de taxes, bookkeeping y sales tax en Charlotte, en tu idioma.' },
   { src: 'Escritorio.dc.html', out: 'escritorio-juridico/index.html', url: '/escritorio-juridico/', wa: 'Hola BM, escribo desde Venezuela y quiero hablar de lo mío.', ld: { '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Escritorio Jurídico Contable Barrios Maza y Asociados', url: 'https://bm-asociados.netlify.app/escritorio-juridico/', telephone: '+58-414-824-1640', email: 'info@escritoriobm.com', address: { '@type': 'PostalAddress', streetAddress: 'C.C. Coconut Center, Pisos 2 y 3, Av. Principal de Lechería', addressLocality: 'Lechería', addressRegion: 'Anzoátegui', addressCountry: 'VE' }, parentOrganization: { '@type': 'Organization', name: 'BM & Asociados' } },
@@ -23,7 +23,7 @@ const pages = [
 const FONT_CSS = `
 @font-face{font-family:'Archivo';font-style:normal;font-weight:900;font-stretch:100%;font-display:block;src:url(/assets/fonts/archivo-900.woff2) format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:block;src:url(/assets/fonts/plus-jakarta-sans-400-700.woff2) format('woff2')}
-@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:block;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
+@font-face{font-family:'Playwrite IT Trad';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/playwrite-it-trad-400.woff2) format('woff2')}
 `;
 const EXTRA_CSS = `
 .bm-bar{display:none}
@@ -33,7 +33,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#152C40}
 ::selection{background:#C3D4C0;color:#152C40}
 @media (max-width:820px){header{gap:12px!important}header img{height:32px!important}}
-@media (max-width:600px){header img{height:26px!important}.bm-menu summary{padding:0 12px}.bm-menu summary span{display:none}.bm-menu .bm-panel{position:fixed!important;left:16px!important;right:16px!important;top:76px!important;min-width:0!important}header .mg-cta,header .cf-cta,header .ej-cta{padding:13px 14px!important;font-size:13px!important;line-height:18px}}
+@media (max-width:600px){header img{height:26px!important}.bm-menu summary{padding:0 12px}.bm-menu summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.bm-menu .bm-panel{position:fixed!important;left:16px!important;right:16px!important;top:76px!important;min-width:0!important}header .mg-cta,header .cf-cta,header .ej-cta{padding:13px 14px!important;font-size:13px!important;line-height:18px}}
 `;
 
 class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setState(s) { Object.assign(this.state, s); } }
@@ -96,7 +96,6 @@ for (const p of pages) {
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/playwrite-it-trad-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>${FONT_CSS}${css}${EXTRA_CSS}</style>
 </head>
 <body>
