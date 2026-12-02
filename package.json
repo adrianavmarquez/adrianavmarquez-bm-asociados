@@ -1,0 +1,7 @@
+{
+  "name": "bm-asociados",
+  "private": true,
+  "scripts": {
+    "build": "node build/build.js"
+  }
+}

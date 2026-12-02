@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BM & Asociados · Calendario fiscal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Plus+Jakarta+Sans:wght@400..700&family=Playwrite+IT+Trad:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+@keyframes cfRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes cfPanel{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cfFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cfBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.cf-month{transition:background .25s,color .25s,transform .25s}
+.cf-month:hover{transform:translateY(-3px)}
+.cf-link{transition:padding-left .3s cubic-bezier(.2,.7,.2,1)}
+.cf-link:hover{padding-left:10px}
+.cf-cta{transition:transform .25s}
+.cf-cta:hover{transform:translateY(-2px)}
+@media (max-width:820px){.cf-led{grid-template-columns:1fr!important}.cf-led>:last-child{text-align:left!important;justify-self:start!important}.cf-ledh{display:none!important}.cf-nav{display:none!important}.cf-pad{padding-left:20px!important;padding-right:20px!important}.cf-photo{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; color: #152C40; background: #FAF9F5; overflow: hidden">
+
+  <!-- PORTADA -->
+  <section style="background: #152C40; color: #E4DFCB; position: relative">
+    <div class="cf-photo" style="position: absolute; right: 0; top: 0; bottom: 0; width: 52%; background: #1F3B52; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; box-sizing: border-box; padding: 0">
+      <svg viewBox="0 0 520 290" aria-hidden="true" style="flex: none; width: 150%; height: auto; margin-left: 8%; opacity: .1"><path fill="#E4DFCB" fill-rule="evenodd" d="M0 0 H170 C230 0 270 21 270 65 C270 101 252 124 218 136 C259 147 280 170 280 211 C280 260 244 290 182 290 H0 V112 H174 C195 112 205 103 205 87 C205 70 195 60 174 60 H0 Z M62 172 V230 H177 C200 230 212 220 212 201 C212 182 200 172 177 172 Z"/><path fill="#E4DFCB" d="M280 61 L343 118 L439 0 H520 V290 H445 V100 L344 220 L254 139 C272 119 280 94 280 61 Z"/></svg>
+    </div>
+
+    <header class="cf-pad" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 64px">
+      <a href="Sitio.dc.html" aria-label="BM & Asociados, página principal" style="display: block; line-height: 0"><img src="/_blob/7a7d6cf49a0af55acbe84154651a1f44" alt="BM & Asociados" style="height: 44px; width: auto; display: block"></a>
+      <nav class="cf-nav" style="display: flex; gap: 36px; font-size: 15px; font-weight: 530">
+        <a href="#calendario" style="text-decoration: none; padding: 12px 0">Calendario fiscal</a>
+        <a href="#firma" style="text-decoration: none; padding: 12px 0">La firma</a>
+        <a href="Sitio.dc.html" style="text-decoration: none; padding: 12px 0">Sitio principal</a>
+      </nav>
+      <a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 14px 22px; border-radius: 999px; white-space: nowrap">Hablemos de lo tuyo</a>
+    </header>
+
+    <div id="inicio" class="cf-pad" style="position: relative; padding: 72px 64px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <div style="display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 10px 14px; border: 1px solid rgba(228,223,203,.4); border-radius: 6px"><span aria-hidden="true" style="width: 7px; height: 7px; background: #C3D4C0; display: inline-block; animation: cfBlink 1.8s infinite"></span>Hoy · {{ hoy }}</div>
+        <h1 style="margin: 36px 0 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(52px, 8vw, 118px); letter-spacing: -.045em; line-height: .88; animation: cfRise .8s cubic-bezier(.2,.7,.2,1) both">Tus números,<br>a tiempo.</h1>
+        <div style="margin-top: 20px; font-family: 'Playwrite IT Trad', cursive; font-size: 24px; color: #C3D4C0; transform: rotate(-2deg); transform-origin: left; animation: cfRise .8s .3s both">y más claros.</div>
+        <p style="margin: 40px 0 0; max-width: 420px; font-size: 18px; line-height: 1.55">Taxes anuales, contabilidad mensual y consultoría financiera en Charlotte, en tu idioma. Con 35 años llevando cuentas, allá y ahora también aquí.</p>
+      </div>
+
+      <!-- panel de vidrio -->
+      <div style="flex: 1 1 400px; max-width: 520px; box-sizing: border-box; padding: 32px; border-radius: 24px; background: rgba(228,223,203,.1); border: 1px solid rgba(228,223,203,.34); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(250,249,245,.28), 0 40px 80px rgba(0,0,0,.35); animation: cfPanel 1s .35s cubic-bezier(.2,.7,.2,1) both">
+        <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #C3D4C0"><span>Próxima fecha federal</span><span>BM / 01</span></div>
+        <div style="margin-top: 20px; display: flex; align-items: flex-end; gap: 18px">
+          <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 136px; letter-spacing: -.06em; line-height: .8; color: #FAF9F5">{{ next.d }}</span>
+          <span style="padding-bottom: 6px; font-size: 20px; font-weight: 530; line-height: 1.25">{{ next.mes }}<br><span style="color: #C3D4C0">{{ next.anio }}</span></span>
+        </div>
+        <div style="margin-top: 24px; font-size: 20px; font-weight: 530; line-height: 1.35">{{ next.t }}</div>
+        <div style="margin-top: 6px; font-size: 14px; color: #C3D4C0">{{ next.who }}</div>
+
+        <div style="margin-top: 28px">
+          <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Faltan</span><span style="font-weight: 530">{{ next.dias }}</span></div>
+          <div aria-hidden="true" style="margin-top: 10px; height: 4px; border-radius: 2px; background: rgba(228,223,203,.2); overflow: hidden"><div style="height: 100%; width: {{ next.pct }}; background: #C3D4C0; transform-origin: left; animation: cfFill 1.4s .9s cubic-bezier(.2,.7,.2,1) both"></div></div>
+        </div>
+
+        <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(228,223,203,.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+          <span style="font-size: 14px">Lo vemos en <span style="font-weight: 530">{{ next.svc }}</span></span>
+          <a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 14px; padding: 14px 20px; border-radius: 999px">Hablemos de lo tuyo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cf-pad" style="position: relative; background: rgba(21,44,64,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(228,223,203,.2); padding: 0 64px; display: flex; flex-wrap: wrap">
+      <sc-for list="{{ svcs }}" as="s" hint-placeholder-count="5">
+        <a class="cf-link" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="flex: 1 1 180px; box-sizing: border-box; text-decoration: none; padding: 22px 16px 22px 0; font-size: 15px; font-weight: 530; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 11px; letter-spacing: .1em; color: #C3D4C0">{{ s.n }}</span>{{ s.t }}</a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section id="calendario" class="cf-pad" style="padding: 120px 64px">
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+      <h2 style="margin: 0; max-width: 760px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -.04em; line-height: .92">El año fiscal,<br>de un vistazo.</h2>
+      <p style="margin: 0; max-width: 340px; font-size: 16px; line-height: 1.55">Toca un mes para ver qué vence y con qué servicio te acompañamos.</p>
+    </div>
+
+    <div style="margin-top: 64px; overflow-x: auto">
+      <div role="group" aria-label="Meses del año" style="min-width: 760px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
+          <button class="cf-month" type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" aria-label="{{ m.label }}" style="all: unset; box-sizing: border-box; cursor: pointer; height: 132px; padding: 14px 10px; border-radius: 12px; border: 1px solid {{ m.bd }}; background: {{ m.bg }}; color: {{ m.fg }}; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+            <span style="display: block; height: 14px; font-size: 10px; line-height: 14px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap">{{ m.tag }}</span>
+            <span style="display: block">
+              <span style="display: block; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(17px, 1.9vw, 26px); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap">{{ m.ab }}</span>
+              <span aria-hidden="true" style="display: block; margin-top: 8px; height: 10px; font-size: 9px; line-height: 10px; letter-spacing: 4px; white-space: nowrap">{{ m.dots }}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <p style="margin: 14px 0 0; font-size: 13px">Cada punto es una fecha federal. "Sigue" marca el mes de la próxima.</p>
+
+    <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <div style="flex: 0 0 auto; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5vw, 68px); letter-spacing: -.04em; line-height: 1; min-width: 280px">{{ selName }}</div>
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column">
+        <sc-for list="{{ selItems }}" as="it" hint-placeholder-count="2">
+          <div style="display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid rgba(21,44,64,.3)">
+            <span style="flex: 0 0 64px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 44px; letter-spacing: -.04em; line-height: 1">{{ it.d }}</span>
+            <span style="flex: 1">
+              <span style="display: block; font-size: 19px; font-weight: 530; line-height: 1.35">{{ it.t }}</span>
+              <span style="display: block; margin-top: 4px; font-size: 14px">{{ it.who }} · Lo vemos en {{ it.svc }}</span>
+            </span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ selEmpty }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 20px 0; border-top: 1px solid rgba(21,44,64,.3); font-size: 19px; font-weight: 530; line-height: 1.4">Sin fechas federales habituales este mes. Buen momento para poner los libros al día.</p>
+        </sc-if>
+        <div style="display: flex; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid rgba(21,44,64,.3)">
+          <span style="flex: 0 0 64px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 44px; letter-spacing: -.04em; line-height: 1; color: #647787">20</span>
+          <span style="flex: 1; font-size: 16px; line-height: 1.45">Sales tax mensual en North Carolina, si tu negocio declara cada mes.</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin: 40px 0 0; font-size: 13px; line-height: 1.55; max-width: 640px">Fechas federales habituales para contribuyentes de año calendario. Si caen en fin de semana o feriado, pasan al siguiente día hábil.</p>
+  </section>
+
+  <!-- LA FIRMA, COMO ASIENTOS -->
+  <section id="firma" class="cf-pad" style="background: #E4DFCB; padding: 120px 64px 48px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: baseline; justify-content: space-between">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -.04em; line-height: .92">Cada registro<br>tiene su lugar.</h2>
+      <div style="font-family: 'Playwrite IT Trad', cursive; font-size: 22px; transform: rotate(-2deg)">El tuyo es el siguiente.</div>
+    </div>
+
+    <div style="margin-top: 64px; border-top: 2px solid #152C40">
+      <div class="cf-led cf-ledh" style="display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr) minmax(200px, 24%); gap: 12px 32px; padding: 12px 24px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid rgba(21,44,64,.3)"><span>Fecha</span><span>Asiento</span><span style="text-align: right">Sede</span></div>
+      <div class="cf-led" style="display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr) minmax(200px, 24%); gap: 12px 32px; align-items: center; padding: 32px 24px; border-bottom: 1px solid rgba(21,44,64,.3)">
+        <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 72px); letter-spacing: -.045em; line-height: 1; white-space: nowrap">35 años</span>
+        <span style="font-size: 18px; line-height: 1.5; max-width: 540px">Escritorio jurídico contable. Lleva impuestos, declaraciones, auditorías, consultorías y estados financieros.</span>
+        <span style="text-align: right; font-size: 15px; font-weight: 530">Lechería, VE</span>
+      </div>
+      <div class="cf-led" style="display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr) minmax(200px, 24%); gap: 12px 32px; align-items: center; padding: 32px 24px; border-bottom: 1px solid rgba(21,44,64,.3)">
+        <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 72px); letter-spacing: -.045em; line-height: 1; white-space: nowrap">2025</span>
+        <span style="font-size: 18px; line-height: 1.5; max-width: 540px">Tax preparation &amp; bookkeeping. Taxes anuales, contabilidad mensual, consultoría, empresas y sales tax.</span>
+        <span style="text-align: right; font-size: 15px; font-weight: 530">Charlotte, US</span>
+      </div>
+      <div class="cf-led" style="display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr) minmax(200px, 24%); gap: 12px 32px; align-items: center; padding: 32px 24px; background: #152C40; color: #E4DFCB; border-radius: 0 0 20px 20px">
+        <span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 72px); letter-spacing: -.045em; line-height: 1; white-space: nowrap">Hoy</span>
+        <span style="font-size: 18px; line-height: 1.5; max-width: 540px">Tu consulta. Escríbenos por WhatsApp y cuéntanos en qué punto estás.</span>
+        <a class="cf-cta" href="https://wa.me/19805352754" target="_blank" rel="noopener" style="justify-self: end; white-space: nowrap; text-decoration: none; background: #E4DFCB; color: #152C40; font-weight: 530; font-size: 15px; padding: 16px 22px; border-radius: 999px">Hablemos de lo tuyo ↗</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 88px; padding-top: 24px; border-top: 1px solid rgba(21,44,64,.3); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-start; font-size: 13px; line-height: 1.6">
+      <img src="/_blob/548f1615624346f01bee156efb7c7fee" alt="BM & Asociados" style="height: 34px; width: auto">
+      <span>Charlotte, North Carolina<br><a href="tel:+19805352754">980-535-2754</a> · <a href="mailto:info@escritoriobm.com">info@escritoriobm.com</a></span>
+      <span>C.C. Coconut Center, Pisos 2 y 3, Lechería, Venezuela<br><a href="tel:+584148241640">+58 (414) 824.1640</a></span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2750}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: -1 }; }
+  renderVals() {
+    const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const AB = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const F = [
+      { m: 0, d: 15, t: 'Cuarto pago estimado del año anterior', who: 'Independientes y negocios', svc: 'Taxes anuales' },
+      { m: 0, d: 31, t: 'Entrega de formularios W-2 y 1099-NEC', who: 'Negocios con empleados o contratistas', svc: 'Contabilidad mensual' },
+      { m: 2, d: 15, t: 'Declaración de partnerships y S corporations', who: 'Empresas', svc: 'Taxes anuales' },
+      { m: 3, d: 15, t: 'Declaración individual y primer pago estimado', who: 'Personas e independientes', svc: 'Taxes anuales' },
+      { m: 5, d: 15, t: 'Segundo pago estimado', who: 'Independientes y negocios', svc: 'Taxes anuales' },
+      { m: 8, d: 15, t: 'Tercer pago estimado', who: 'Independientes y negocios', svc: 'Taxes anuales' },
+      { m: 9, d: 15, t: 'Fecha límite para declaraciones individuales con prórroga', who: 'Personas e independientes', svc: 'Taxes anuales' }
+    ];
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let nx = null, year = today.getFullYear();
+    for (const f of F) { if (new Date(year, f.m, f.d) >= today) { nx = f; break; } }
+    if (!nx) { nx = F[0]; year += 1; }
+    const target = new Date(year, nx.m, nx.d);
+    const dias = Math.round((target - today) / 86400000);
+    const pct = Math.max(6, Math.min(100, 100 - (dias / 92) * 100));
+    const sel = this.state.sel < 0 ? nx.m : this.state.sel;
+    const months = AB.map((ab, i) => {
+      const c = F.filter((f) => f.m === i).length;
+      const on = i === sel;
+      return {
+        ab,
+        tag: i === today.getMonth() ? 'Hoy' : (i === nx.m ? 'Sigue' : ' '),
+        dots: c === 0 ? ' ' : '●'.repeat(c),
+        label: cap(MES[i]) + ', ' + (c === 0 ? 'sin fechas' : (c === 1 ? '1 fecha' : c + ' fechas')),
+        on: on ? 'true' : 'false',
+        bg: on ? '#152C40' : (c ? '#E4DFCB' : 'transparent'),
+        fg: on ? '#E4DFCB' : '#152C40',
+        bd: on ? '#152C40' : 'rgba(21,44,64,.3)',
+        pick: () => this.setState({ sel: i })
+      };
+    });
+    const selItems = F.filter((f) => f.m === sel);
+    return {
+      hoy: today.getDate() + ' de ' + MES[today.getMonth()] + ' de ' + today.getFullYear(),
+      next: { d: String(nx.d), mes: cap(MES[nx.m]), anio: String(year), t: nx.t, who: nx.who, svc: nx.svc, dias: dias === 0 ? 'Es hoy' : (dias === 1 ? '1 día' : dias + ' días'), pct: pct + '%' },
+      months,
+      selName: cap(MES[sel]),
+      selItems,
+      selEmpty: selItems.length === 0,
+      svcs: ['Taxes anuales', 'Contabilidad mensual', 'Consultoría financiera', 'Tu empresa', 'Sales tax'].map((t, i) => ({ n: '0' + (i + 1), t }))
+    };
+  }
+}
+</script>
+</body>
+</html>
